@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MT Typing Reloaded - Battle Arena</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <div id="hud-top">
+        <div class="metric"><span class="label">LIVE WPM</span><br><span id="val-wpm" class="value">0</span></div>
+        <div class="metric"><span class="label">STAGE</span><br><span id="val-wave" class="value">1</span></div>
+        <div class="metric"><span class="label">SHIELD</span><br><span id="val-hp" class="value">100</span>%</div>
+        <button id="btn-pause">II</button>
+    </div>
+
+    <div id="game-stage">
+        <div class="horizon-mesh"></div>
+        <div class="vertical-center-line"></div>
+        
+        <div id="skill-action-container">
+            <button id="btn-trigger-skill">
+                <span id="skill-btn-icon">⚡</span>
+                <span id="skill-btn-label">READY</span>
+            </button>
+            <div id="skill-cooldown-overlay"></div>
+        </div>
+
+        <div id="player-hero-anchor">
+            <div id="player-sprite-graphic">🤖</div>
+        </div>
+
+        <input type="text" id="hidden-keyboard-proxy" autocomplete="off" autocapitalize="none" spellcheck="false">
+    </div>
+
+    <div id="modal-pause" class="modal-layer hidden">
+        <div class="modal-window">
+            <h2>GAME PAUSED</h2>
+            <button id="btn-resume-game" class="btn-action">RESUME BATTLE</button>
+            <button id="btn-quit-game" class="btn-action btn-danger">ABANDON MISSION</button>
+        </div>
+    </div>
+
+    <div id="modal-gameover" class="modal-layer hidden">
+        <div class="modal-window wide">
+            <h2 id="gameover-title">MISSION OVER</h2>
+            
+            <div class="stats-container">
+                <div class="stat-box"><span class="num" id="end-wpm">0</span><br>AVG WPM</div>
+                <div class="stat-box"><span class="num" id="end-accuracy">0%</span><br>ACCURACY</div>
+                <div class="stat-box"><span class="num" id="end-score">0</span><br>FINAL SCORE</div>
+            </div>
+
+            <div id="rank-box">TYPING RANK: <span id="rank-value">RECRUIT</span></div>
+
+            <button id="btn-restart-game" class="btn-action">REDEPLOY FIGHTER</button>
+            <button id="btn-return-menu" class="btn-action btn-danger">RETURN TO BASE</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

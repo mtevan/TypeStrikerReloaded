@@ -1,0 +1,148 @@
+:root {
+    --primary: #00ffcc;
+    --secondary: #ff0055;
+    --boss: #ffaa00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background: #020205;
+    color: #fff;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#hud-top {
+    width: 100%;
+    max-width: 440px;
+    background: #0c0c1a;
+    border-bottom: 4px solid var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    z-index: 50;
+}
+
+.metric { text-align: center; }
+.metric .label { font-size: 0.75rem; color: #888; font-weight: bold; }
+.metric .value { font-size: 1.6rem; font-weight: 900; color: #fff; }
+#val-wpm { color: var(--primary); }
+
+#btn-pause {
+    background: transparent; border: 2px solid var(--secondary); color: var(--secondary);
+    font-size: 1.2rem; font-weight: bold; padding: 6px 16px; border-radius: 8px; cursor: pointer;
+}
+
+#game-stage {
+    flex: 1; width: 100%; max-width: 440px; position: relative;
+    background: linear-gradient(to bottom, #070714 0%, #020205 100%);
+    perspective: 400px; perspective-origin: 50% 30%; overflow: hidden;
+    border-left: 1px solid #111; border-right: 1px solid #111;
+}
+
+.horizon-mesh {
+    position: absolute; width: 200%; height: 100%; top: 30%; left: -50%;
+    background-image: linear-gradient(rgba(0, 255, 204, 0.04) 2px, transparent 2px);
+    background-size: 100% 40px; transform: rotateX(60deg); transform-origin: top center;
+}
+
+.vertical-center-line {
+    position: absolute; left: 50%; top: 30%; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 255, 204, 0.15));
+}
+
+/* Invaders Rendering and Sorting */
+.invader-node {
+    position: absolute; left: 50%; top: 25%;
+    display: flex; flex-direction: column; align-items: center;
+    transform-style: preserve-3d; will-change: transform;
+    z-index: 5; /* Default standard stacking */
+    transition: filter 0.3s ease;
+}
+
+/* FIXED: Target Layer Override Rule - Forces active word on top of everything else */
+.invader-node.targeted-active-track {
+    z-index: 99 !important;
+}
+
+.invader-humanoid-display {
+    font-size: 2.8rem; filter: drop-shadow(0 0 8px var(--primary)); line-height: 1; margin-bottom: -2px;
+}
+
+.invader-word-box {
+    background: #000000; padding: 8px 16px; border: 3px solid var(--primary);
+    border-radius: 10px; font-size: 1.4rem; font-weight: 900; letter-spacing: 2px;
+    white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.9); color: #ffffff;
+}
+
+/* High Contrast highlight color selection */
+.char-typed { color: #ffff00; text-shadow: 0 0 10px #ffff00; }
+.targeted-active-track .invader-word-box { border-color: #ffff00; box-shadow: 0 0 25px rgba(255, 255, 0, 0.4); }
+
+.type-boss .invader-humanoid-display { filter: drop-shadow(0 0 10px var(--boss)); }
+.type-boss .invader-word-box { border-color: var(--boss); }
+
+.boss-timer-badge {
+    position: absolute; top: -28px; background: var(--secondary); color: #fff;
+    font-weight: 900; padding: 4px 10px; border-radius: 6px; font-size: 0.95rem;
+}
+
+/* On-Screen Mobile Hero Skill Trigger UI Placement */
+#skill-action-container {
+    position: absolute; bottom: 100px; right: 20px; width: 75px; height: 75px; z-index: 40;
+}
+#btn-trigger-skill {
+    width: 100%; height: 100%; border-radius: 50%; background: #12122b;
+    border: 3px solid var(--primary); box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    cursor: pointer; color: #fff; font-weight: bold; position: relative;
+}
+#btn-trigger-skill:active { transform: scale(0.95); background: var(--primary); color: #000; }
+#skill-btn-icon { font-size: 1.4rem; }
+#skill-btn-label { font-size: 0.65rem; letter-spacing: 0.5px; margin-top: 2px; }
+
+#skill-cooldown-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.75); border-radius: 50%; transform: scaleY(0);
+    transform-origin: bottom center; transition: transform linear; pointer-events: none;
+}
+
+#player-hero-anchor { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; }
+#player-sprite-graphic { font-size: 3.5rem; filter: drop-shadow(0 0 12px var(--primary)); }
+
+/* Utility Modals */
+.modal-layer {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(3, 3, 8, 0.93); z-index: 100; display: flex; justify-content: center; align-items: center;
+}
+.modal-window {
+    background: #0d0d1f; border: 4px solid var(--primary); border-radius: 16px; padding: 30px 20px; width: 90%; max-width: 380px; text-align: center;
+}
+.modal-window.wide { max-width: 410px; border-color: var(--secondary); box-shadow: 0 0 30px rgba(255,0,85,0.3); }
+.modal-window h2 { font-size: 2.2rem; margin-bottom: 20px; color: #fff; font-weight: 900; }
+.stats-container { display: flex; gap: 10px; margin-bottom: 25px; }
+.stat-box { flex: 1; background: #14142d; padding: 15px 5px; border-radius: 10px; font-size: 0.8rem; color: #aaa; font-weight: bold; }
+.stat-box .num { font-size: 1.8rem; color: var(--primary); font-weight: 900; }
+#rank-box { background: rgba(255, 0, 85, 0.1); border: 2px dashed var(--secondary); padding: 14px; border-radius: 10px; font-size: 1.3rem; font-weight: bold; margin-bottom: 25px; }
+#rank-value { color: var(--secondary); font-weight: 900; }
+.btn-action { background: transparent; border: 3px solid var(--primary); color: var(--primary); padding: 14px; font-size: 1.2rem; font-weight: bold; border-radius: 12px; width: 100%; margin-bottom: 12px; cursor: pointer; }
+.btn-action.btn-danger { border-color: #444; color: #aaa; }
+.hidden { display: none !important; }
+
+@keyframes hurtShake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px) rotate(-1deg); }
+    75% { transform: translateX(6px) rotate(1deg); }
+    100% { transform: translateX(0); }
+}

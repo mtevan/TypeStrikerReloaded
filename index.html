@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MT Typing Reloaded - Menu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="menu-container">
+        <div id="main-panel" class="menu-panel">
+            <h1 class="game-title">MT TYPING<br><span class="highlight-title">RELOADED</span></h1>
+            <div class="button-group">
+                <button id="btn-start" class="btn-main">START NEW GAME</button>
+                <button id="btn-resume" class="btn-main disabled" disabled>RESUME BATTLE</button>
+                <button id="btn-player" class="btn-main">SELECT HERO & SKILLS</button>
+                <button id="btn-settings" class="btn-main">SETTINGS</button>
+                <button id="btn-howto" class="btn-main">HOW TO PLAY</button>
+                <button id="btn-exit" class="btn-main btn-exit-style">EXIT GAME</button>
+            </div>
+        </div>
+
+        <div id="player-panel" class="menu-panel hidden">
+            <h2>CHOOSE YOUR HERO</h2>
+            <div class="character-grid">
+                <div class="char-card active" data-char="cypher">
+                    <div class="char-avatar-display">🤖</div>
+                    <h3>CYPHER</h3>
+                    <p class="skill-desc"><strong>BURST:</strong> Instantly clears the closest active target.</p>
+                </div>
+                <div class="char-card" data-char="vortex">
+                    <div class="char-avatar-display">🚀</div>
+                    <h3>VORTEX</h3>
+                    <p class="skill-desc"><strong>STASIS:</strong> Slows down all enemy movement by 60% for 5s.</p>
+                </div>
+                <div class="char-card" data-char="alpha">
+                    <div class="char-avatar-display">🐺</div>
+                    <h3>ALPHA</h3>
+                    <p class="skill-desc"><strong>SABOTAGE:</strong> Freezes all active Boss countdown timers for 7s.</p>
+                </div>
+                <div class="char-card" data-char="phantom">
+                    <div class="char-avatar-display">👻</div>
+                    <h3>PHANTOM</h3>
+                    <p class="skill-desc"><strong>SHIELD:</strong> Restores 35% shield hitpoints immediately.</p>
+                </div>
+                <div class="char-card" data-char="viper">
+                    <div class="char-avatar-display">🐍</div>
+                    <h3>VIPER</h3>
+                    <p class="skill-desc"><strong>DECAY:</strong> Cuts the length of all current words on screen in half.</p>
+                </div>
+                <div class="char-card" data-char="apex">
+                    <div class="char-avatar-display">🦚</div>
+                    <h3>APEX</h3>
+                    <p class="skill-desc"><strong>OVERLOAD:</strong> Deals 15 WPM speed buff calculations for 8s.</p>
+                </div>
+            </div>
+            <button class="btn-back">LOCK IN HERO</button>
+        </div>
+
+        <div id="settings-panel" class="menu-panel hidden">
+            <h2>FONT & CONTROLS</h2>
+            <div class="setting-row">
+                <label for="setting-font">Text Size / Font:</label>
+                <select id="setting-font">
+                    <option value="system-ui">Modern Bold (Clean)</option>
+                    <option value="'Courier New', monospace">Retro Arcade (Monospace)</option>
+                </select>
+            </div>
+            <button class="btn-back">SAVE SYSTEM</button>
+        </div>
+
+        <div id="howto-panel" class="menu-panel hidden">
+            <h2>TACTICAL GUIDE</h2>
+            <div class="howto-content">
+                <div class="step-card">
+                    <span class="step-num">1</span>
+                    <p><strong>ENGAGE TARGETS:</strong> Type the first letter of any incoming word to lock your targeting system onto that enemy.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">2</span>
+                    <p><strong>CORRECT MISTAKES:</strong> Stuck halfway through a word? Press <strong>BACKSPACE</strong> to break your lock and switch to an entirely different target instantly!</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">3</span>
+                    <p><strong>HERO SKILLS:</strong> Each hero has a powerful ability with a 15-second cooldown. Press <strong>SPACEBAR</strong> on desktop or tap the neon <strong>SKILL BUTTON</strong> on mobile devices to activate it.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">4</span>
+                    <p><strong>MOBILE DEVICES:</strong> If playing on a phone or tablet, simply tap anywhere on the game arena screen to instantly bring up your device's virtual keyboard.</p>
+                </div>
+            </div>
+            <button class="btn-back">READY FOR DEPLOYMENT</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
